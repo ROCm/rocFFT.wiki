@@ -52,6 +52,6 @@ The selected bin directory is descriptive of the generator used, and is convenie
 
 While CMake finishes configuring the projects, it prints messages in the output log visible in the bottom textbox within the GUI; this states that CMake found the required libraries. If not, CMake prints in red text which libraries or header files are missing. This usually means the environment variables that CMake uses to find dependencies are not set up properly.  After the configure button confirms that it can find all dependencies without error, clicking on the `generate` button will generate the actual build files into the binaries directory specified.
 
-file:///home/tim/Pictures/cmake-fft.png
+file:///home/tim/Pictures/cmake-fft.png![](/home/tim/Pictures/cmake-fft.png)
 
 
