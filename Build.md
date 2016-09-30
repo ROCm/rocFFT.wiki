@@ -34,7 +34,9 @@ Googletest is provided in source form, and needs to be compiled by the user.  Af
 ### FFTW setup
 The test binaries from rocFFT use FFTW as the gold version to compare against.  
 FFTW is an open-source project and for the Linux platform it is expected for the user to download the source from the [FFTW download site](http://www.fftw.org/download.html) and compile the source. 
+
 Another quick option on Ubuntu is installing a serial FFTW by "sudo apt-get install libfftw3-dev libfftw3-doc".
+
 If you use Cmake-gui, hit the "Add Entry" button and add a PATH named FFTW_ROOT and set the value. 
 For example, my FFTW_ROOT = /user/local/lib
 
