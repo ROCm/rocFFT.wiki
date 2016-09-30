@@ -3,7 +3,7 @@
 ### CMake Overview
 
 rocFFT does not provide Microsoft Visual Studio project files, makefiles, or any other native build infrastructure for its examples. Instead, the root directory contains a file named CMakeLists.txt. rocFFT uses CMake as a 'master' build system and native build files, such as Visual Studio projects, nmake makefiles, UNIX makefiles, or Mac xcode projects are GENERATED with CMake. CMake is very similar to the autoconf tool 'configure', except it is cross-platform and it integrates many features in addition to building. 
-* **NOTE**: With CMAKE the native OS build files are GENERATED, so changes made to the native build files are overwritten the next time cmake runs.
+* **NOTE**: Currently, rocFFT only support Linux platform. With CMAKE the native OS build files are GENERATED, so changes made to the native build files are overwritten the next time cmake runs.
 
 [CMake](http://www.cmake.org/) is freely available for download on the web.
 
@@ -52,13 +52,12 @@ As you can see from the filesystem layout, the binary files are built outside of
 
 ![Filesystem build](Build.img/explorer.tree.clFFT.png)
 
-Then, click on the Configure button. This will ask you for your choice of generator. In this example, 'Visual Studio 10 Win64' generator is selected, which generates a build tree for 64bit AMD64 executables. 
 
 ![CMake generators](Build.img/cmake.config.compiler.png)
 
 The selected bin directory is descriptive of the generator used, and is convenient to have generated outside of the source tree because it's easy to start a fresh build (just delete the binaries directory). After selecting the generator, CMake examines the system, finding all the project dependencies and properties, which appear red in the properties box.
 
-While CMake finishes configuring the projects, it prints messages in the output log visible in the bottom textbox within the GUI; this states that CMake found the OpenCL and clFFT libraries. If not, CMake prints in red text which libraries or header files are missing. This usually means the environment variables that CMake uses to find dependencies are not set up properly.  After the configure button confirms that it can find all dependencies without error, clicking on the `generate` button will generate the actual build files into the binaries directory specified.
+While CMake finishes configuring the projects, it prints messages in the output log visible in the bottom textbox within the GUI; this states that CMake found the required libraries. If not, CMake prints in red text which libraries or header files are missing. This usually means the environment variables that CMake uses to find dependencies are not set up properly.  After the configure button confirms that it can find all dependencies without error, clicking on the `generate` button will generate the actual build files into the binaries directory specified.
 
 ![CMake generators](Build.img/cmake.clFFT.config.dependencies.png)
 
