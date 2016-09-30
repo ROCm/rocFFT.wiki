@@ -56,7 +56,7 @@ While CMake finishes configuring the projects, it prints messages in the output 
 t layout](Build.imgfile:///home/tim/Pictures/cmakefft.png
 /gtest.layout.png)(/home/tim/Pictures/cmakefft.png)
 
-file:///home/tim/Pictures/cmakefft.png
+file:///home/tim/Pictures![](file:///home/tim/Pictures/cmakefft.png)/cmakefft.png
 
 
 
