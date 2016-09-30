@@ -32,11 +32,11 @@ Googletest is provided in source form, and needs to be compiled by the user.  Af
 ![googletest layout](Build.img/gtest.layout.png)
 
 ### FFTW setup
-The test binaries from rocFFT use FFTW as the gold version to compare against.  FFTW is an open-source project and for the Linux platform it is expected for the user to download the source from the [FFTW download site](http://www.fftw.org/download.html) and compile the source.  CMake will then find all of the appropriate FFTW dependencies and compile rocFFT.  On Linux, the `LD_LIBRARY_PATH` environment variable should point to the path of the binaries, such as /opt/fftw-3.3.3/lib64 to locate the FFTW .so files at runtime.
+The test binaries from rocFFT use FFTW as the gold version to compare against.  
+FFTW is an open-source project and for the Linux platform it is expected for the user to download the source from the [FFTW download site](http://www.fftw.org/download.html) and compile the source. 
+You can install a serial FFTW by "sudo apt-get install libfftw3-dev libfftw3-doc" on ubuntu.
 
-After all the dependencies have been installed and built, the environment variables should contain at least the minimum set of all the environment variables circled in red below.  CMake works exactly the same way for linux.
-
-![Environment variable setup screen](Build.img/clFFT.env.var.png)
+file:///home/tim/Pictures/cmake-fft.png
 
 ## CMake rocFFT Configuration
 
