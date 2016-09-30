@@ -62,5 +62,5 @@ file:///home/tim/Pictures/cmakefft.png
 
 
 
-![GitHub Logo](file:///home/tim/Pictures/cmakefft.png)
+![GitHub Logo](/home/tim/Pictures/cmakefft.png)
 Format: ![Alt Text](url)
