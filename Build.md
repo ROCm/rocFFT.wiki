@@ -35,7 +35,7 @@ Googletest is provided in source form, and needs to be compiled by the user.  Af
 The test binaries from rocFFT use FFTW as the gold version to compare against.  
 FFTW is an open-source project and for the Linux platform it is expected for the user to download the source from the [FFTW download site](http://www.fftw.org/download.html) and compile the source. 
 
-Make sure you enable float during configuration stage 
+Make sure you enable float during configuration stage when you install FFTW
 "./configure --enable-float"
 
 If you use Cmake-gui, hit the "Add Entry" button and add a PATH named FFTW_ROOT and set the value. 
