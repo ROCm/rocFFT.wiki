@@ -39,7 +39,9 @@ Read the FFT install doc carefully, e.g., during configuration stage you may ena
 "./configure --enable-float"
 
 If you use Cmake-gui, hit the "Add Entry" button and add a PATH named FFTW_ROOT and set the value. 
-For example, my FFTW_ROOT = /user/local/
+my FFTW_ROOT = /user/local/
+make sure libfftw3.a and lifftw3f.a are both in FFTW_ROOT/lib
+
 
 If you use cmake command line, make sure it build with  -DFFTW_ROOT=/user/local/
 ## CMake rocFFT Configuration
