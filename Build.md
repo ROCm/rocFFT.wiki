@@ -35,12 +35,13 @@ Googletest is provided in source form, and needs to be compiled by the user.  Af
 The test binaries from rocFFT use FFTW as the gold version to compare against.  
 FFTW is an open-source project and for the Linux platform it is expected for the user to download the source from the [FFTW download site](http://www.fftw.org/download.html) and compile the source. 
 
-Another quick option on Ubuntu is installing a serial FFTW by "sudo apt-get install libfftw3-dev libfftw3-doc".
+Make sure you enable float during configuration stage 
+"./configure --enable-float"
 
 If you use Cmake-gui, hit the "Add Entry" button and add a PATH named FFTW_ROOT and set the value. 
-For example, my FFTW_ROOT = /user/local/lib
+For example, my FFTW_ROOT = /user/local/
 
-If you use cmake command line, make sure it build with  -DFFTW_ROOT=/user/local/lib
+If you use cmake command line, make sure it build with  -DFFTW_ROOT=/user/local/
 ## CMake rocFFT Configuration
 
 With all of the pre-requisite dependencies downloaded, compiled and setup, cmake is the tool to automate the creation of build environments in a cross-platform manner, generating native build files for a respective platform. When launched, it inspects the host computer and searches for all tools, SDKs, libraries, and code necessary to build the project.
