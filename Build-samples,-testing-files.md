@@ -7,7 +7,7 @@ The clFFT library itself contains only one build dependency, but the included te
 * [GoogleTest]( https://code.google.com/p/googletest/ )
 * [FFTW]( http://www.fftw.org/ )
 
-The rocFFT building may automatically download google test libraries for you. So you may skip this step. 
+The rocFFT building may automatically download google test and boost libraries for you. So you may skip these steps. 
 
 ### Boost setup
 Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the bootstrap script is run to compile the build engine, and then the program_options module should be compiled.  The following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to subsequently be able to find Boost during its configure step.
