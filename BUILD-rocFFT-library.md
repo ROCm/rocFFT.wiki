@@ -1,14 +1,47 @@
-## Using CMake build infrastructure
-
-### CMake Overview
-
-rocFFT does not provide Microsoft Visual Studio project files, makefiles, or any other native build infrastructure for its examples. Instead, the root directory contains a file named CMakeLists.txt. rocFFT uses CMake as a 'master' build system and native build files, such as Visual Studio projects, nmake makefiles, UNIX makefiles, or Mac xcode projects are GENERATED with CMake. CMake is very similar to the autoconf tool 'configure', except it is cross-platform and it integrates many features in addition to building. 
-* **NOTE**: Currently, rocFFT only support Linux platform. With CMAKE the native OS build files are GENERATED, so changes made to the native build files are overwritten the next time cmake runs.
-
-[CMake](http://www.cmake.org/) is freely available for download on the web.
 
 
+## Operating Systems : Linux only
+
+rocFFT assume [AMD's ROCM] (https://radeonopencompute.github.io/)  or Nvidia's CUDA has been already installed on your machine. 
+
+ROCM only supports Ubuntu and Fedora. Users can install ROCM on Ubuntu by "sudo apt-get install rocm".
+By default ROCM will be install in /opt/rocm/. 
+
+## Using CMake build infrastructure 
+
+rocFFT does not provide Microsoft Visual Studio project files, makefiles, or any other native build infrastructure for its examples. Instead, it includes a file named CMakeLists.txt in the root directory, and  uses CMake as a 'master' build system to GENERATE native build files, such as Visual Studio projects, nmake makefiles, UNIX makefiles, or Mac xcode projects.
+* **NOTE**: CMake is very similar to the autoconf tool 'configure', except it is cross-platform and it integrates many features in addition to building. With CMake the native OS build files are GENERATED, so changes made to the native build files are overwritten the next time CMake runs.
+
+[CMake](http://www.cmake.org/) is freely available for download on the web; the minimum required version is 2.8.
+CMake provides a friendly GUI. We recommend users to use the cmake-gui.
 
 
+## Building HIP from source or using ROCM's HIP
 
-Notice: Make sure "BUILD_SHARED_LIBS" is unchecked on the cMake-GUI (which is also by default). rocFFT can only build static library right now due to a compiler issue.  
+rocFFT replies on [HIP] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/). By default, rocFFT will automatically download the latest HIP github source code, build HIP from source and use the build HIP. This allows users always to have the latest HIP.
+
+Yet, when installing ROCM, a HIP already comes with ROCM (by default in /opt/rocm/hip, a stable version, but may not be the latest). Instead of building HIP from source, users can always point rocFFT to the ROCM's HIP. To do this, users need to manually add an entry named "HIP_ROOT" on cmake-gui and let it point to path "/opt/rocm/hip" . This will disable building HIP.    
+
+
+## CMake rocFFT Configuration
+
+With all of the pre-requisite dependencies downloaded, compiled and set up, CMake automates the creation of build environments in a cross-platform manner, generating native build files for a respective platform. When launched, it inspects the host computer and searches for all the tools, SDKs, libraries, and code necessary to build the project.
+
+CMake ships with several interfaces to help a developer generate native build files. For X/Windows-based systems, CMake has a GUI interface called CMake-gui that incorporates the traditional point-and-click conventions for buttons, list boxes, and search boxes. On linux, cmake-gui is typically installed in a separate package from cmake; search for cmake-gui using the package managers search mechanism. For CLI-based functionality (including CMD from Windows), CMake has a native command-line executable (the GUI is just a wrapper around the command line). The command line executable is useful for scripting purposes, such as might be used with automated and continuous build systems.
+
+The rocFFT source directory contains the initial CMake files necessary for configuring rocFFT. In the CMake Window, enter the source code and binary URIs as given in the image below, and select Configure. You can also use the 'Browse Source ...' and "Browse Build..." buttons to navigate to the source root and binary folder. 
+
+After selecting the generator, CMake examines the system, locating all the project dependencies and properties, which appear in the properties box in RED.
+
+While CMake finishes configuring the projects, it prints messages in the output log visible in the bottom textbox within the GUI; this states that CMake found the rocFFT libraries. If not, CMake prints in RED text which libraries or header files are missing. This usually implies that the environment variables that CMake uses to find dependencies are not set up properly.  After the Configure button confirms that it can find all dependencies without error, clicking the "Generate" button generates the actual build files into the specified binaries directory.
+
+## Required GPUs: [ROCM compatible GPUs](https://radeonopencompute.github.io/install.html)
+
+Initially, rocFFT optimization target is Fiji GPU, but runs on Hawaii GPUs too. 
+If users' GPU is Fiji, users do not need to do anything. 
+If Hawaii, as required by HIP, users need to define an environment variable
+"ROCM_TARGET=hawaii".
+
+## Known issues:
+
+* Because ROCM has bugs, users may not be able to build shared library.
