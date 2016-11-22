@@ -1,25 +1,32 @@
-### Notice : Before read this article, please read wiki "Build rocFFT library" first
+## Notice : Before reading this article, please read wiki page "[Build rocFFT library](Build-rocFFT-library.md)" first on the right side. Before your proceed, you must have already build rocFFT library successfully.
+The rocFFT library itself and rocFFT samples do NOT have external build dependencies demonstrated here, but the rocFFT test and benchmark programs do have.
 
 ## rocFFT's build dependencies
 
-The clFFT library itself contains only one build dependency, but the included test and benchmark programs require several others.  CMake makes it easy to manage dependencies, but they need to be compiled beforehand and proper environment variables declared to point to them.  The build dependencies include
-* [Boost]( http://www.boost.org/ )
-* [GoogleTest]( https://code.google.com/p/googletest/ )
-* [FFTW]( http://www.fftw.org/ )
+This section is for expert users familiar with managing dependencies.  The CMake can make it easy to manage dependencies by by automatically downloading and building them for you.  If you wish to use pre-compiled dependencies, you can specify to the build system where those dependencies are by defining the following cmake variables:
 
-The rocFFT building may automatically download google test and boost libraries for you. So you may skip these steps. 
+* Recommend [clang-3.5] (http://clang.llvm.org/) as the host compiler 
+* [BOOST_ROOT](http://www.boost.org/)
+* [GTEST_ROOT](https://code.google.com/p/googletest/)
+* [FFTW_ROOT](http://www.fftw.org/download.html)
+* [HIP_ROOT](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/)
+
+### clang-3.5
+Choose clang as your host compiler in cmake-gui or ccmake. 
+By default, clang-3.5 should be already installed on your Ubuntu.
+If not, you can install it by "sudo apt-get install clang-3.5"
+
 
 ### Boost setup
-Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the bootstrap script is run to compile the build engine, and then the program_options module should be compiled.  The following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to subsequently be able to find Boost during its configure step.
+Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the
+ bootstrap script is run to compile the build engine, then the program_options module should be compiled.  The
+ following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to
+ subsequently be able to find Boost during its configure step. The {INSTALL_DIR} is the installed boost directory on your machine. By default, it is usually /usr/local/. But please make sure. 
 
-1. cd BOOST_DIR/boost_1_62_0
-2. ./bootstrap.sh
-3. b2 -j 4 
-4. export BOOST_ROOT=BOOT_DIR/boost_1_62_0
-
-or you can 
-
-sudo apt-get install libboost-dev on Ubuntu
+1. cd {SOURCE_DIR}/boost_1_62_0
+2. ./bootstrap.sh --with-toolset=clang (please --help to see how to compile with clang compiler)
+3. b2 -j $(cores) --with-program_options --with-serialization --with-filesystem --with-system --with-regex install
+4. export BOOST_ROOT={INSTALL_DIR}/boost_1_62_0
 
 ### Googletest setup
 Googletest is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the user has the option of compiling with the provided native build files (which for windows are very old), but googletest also comes with it's own set of cmakefiles.  It's recommended to use the cmakefile to generate the googletest binaries, especially for the modern visual studio versions.  These directions are the same across Windows and Linux.  When configuring gtest, it is also recommended to change `gtest_force_shared_crt` to ON, to reduce problems associated with multiple CRT's linked into a single application.  Unfortunately, the gtest cmake files do not define an 'INSTALL' target, so it is necessary to build the gtest binaries first and then copy them in a convenient format for googletest to find, such as in the picture below.  It is also convenient to go ahead and build both 64 and 32 bit libraries, with release/debug builds such that 4 flavors of gtest are available for cmake to discover.  
