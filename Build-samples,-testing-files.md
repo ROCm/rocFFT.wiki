@@ -23,9 +23,10 @@ Boost is provided in source form, and needs to be compiled by the user.  After e
  following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to
  subsequently be able to find Boost during its configure step. The {INSTALL_DIR} is the installed boost directory on your machine. By default, it is usually /usr/local/. But please make sure. 
 
+
 1. cd {SOURCE_DIR}/boost_1_62_0
 2. ./bootstrap.sh --with-toolset=clang (please --help to see how to compile with clang compiler)
-3. b2 -j $(cores) --with-program_options --with-serialization --with-filesystem --with-system --with-regex install
+3. b2 -j $(cores) --prefix={INSTALL_DIR} --with-program_options --with-serialization --with-filesystem --with-system --with-regex install
 4. export BOOST_ROOT={INSTALL_DIR}/boost_1_62_0
 
 ### Googletest setup
