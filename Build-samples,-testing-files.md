@@ -9,7 +9,7 @@ This section is for expert users familiar with managing dependencies.  The CMake
 * [BOOST_ROOT](http://www.boost.org/)
 * [GTEST_ROOT](https://code.google.com/p/googletest/)
 * [FFTW_ROOT](http://www.fftw.org/download.html)
-* [HIP_ROOT](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/)
+
 
 ### clang-3.5
 Choose clang as your host compiler in cmake-gui or ccmake. 
