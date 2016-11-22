@@ -43,3 +43,6 @@ For example, my FFTW_ROOT = /user/local/. Make sure libfftw3.a and lifftw3f.a ar
 
 If you use cmake command line, make sure it build with  -DFFTW_ROOT=/user/local/
 
+
+## Known issues:
+gcc as the host compiler may not work 
