@@ -39,25 +39,7 @@ Read the FFT install doc carefully, e.g., during configuration stage you may ena
 "./configure --enable-float"
 
 If you use Cmake-gui, hit the "Add Entry" button and add a PATH named FFTW_ROOT and set the value. 
-my FFTW_ROOT = /user/local/
-make sure libfftw3.a and lifftw3f.a are both in FFTW_ROOT/lib
-
+For example, my FFTW_ROOT = /user/local/. Make sure libfftw3.a and lifftw3f.a are both in FFTW_ROOT/lib
 
 If you use cmake command line, make sure it build with  -DFFTW_ROOT=/user/local/
-## CMake rocFFT Configuration
 
-With all of the pre-requisite dependencies downloaded, compiled and setup, cmake is the tool to automate the creation of build environments in a cross-platform manner, generating native build files for a respective platform. When launched, it inspects the host computer and searches for all tools, SDKs, libraries, and code necessary to build the project.
-
-CMake ships with several interfaces to help a developer generate native build files. For X/Windows based systems, CMake has a GUI interface called CMake-gui that incorporates the traditional point-and-click conventions of buttons, list boxes, and search boxes (On linux, cmake-gui is typically installed in a seperate package from cmake; search for cmake-gui using the package managers search mechanism). For CLI-based functionality (including CMD from Windows), CMake has a native command-line executable (the GUI is just a wrapper around the command line). The command line executable is useful for scripting purposes, such as might be used with automated and continuous build systems.
-
-The rocFFT source directory contains the initial CMake files necesasary for configuring rocFFT. In the CMake Window, enter the source code and binary URIs as given in the image below and press Configure. You can also use the 'Browse Source ...' and "Browse Build..." buttons to navigate to the source root and binary folder. It is recommended to create subdirectories for both the branch being built and the compiler being used.
-
-As you can see from the filesystem layout, the binary files are built outside of the source code tree.  The /bin directory is a sister directory to the rocFFT source directory, _not a subdirectory_.
-
-The selected bin directory is descriptive of the generator used, and is convenient to have generated outside of the source tree because it's easy to start a fresh build (just delete the binaries directory). After selecting the generator, CMake examines the system, finding all the project dependencies and properties, which appear red in the properties box.
-
-While CMake finishes configuring the projects, it prints messages in the output log visible in the bottom textbox within the GUI; this states that CMake found the required libraries. If not, CMake prints in red text which libraries or header files are missing. This usually means the environment variables that CMake uses to find dependencies are not set up properly.  After the configure button confirms that it can find all dependencies without error, clicking on the `generate` button will generate the actual build files into the binaries directory specified.
-
-![](/home/tim/Pictures/cmakefft.png)
-
-Notice: Make sure "BUILD_SHARED_LIBS" is unchecked on the cMake-GUI (which is also by default). rocFFT can only build static library right now due to a compiler issue.  
