@@ -45,4 +45,6 @@ If you use cmake command line, make sure it build with  -DFFTW_ROOT=/usr/local/
 
 
 ## Known issues:
-gcc as the host compiler may not work 
+* gcc as the host compiler may not work 
+* error: downloading 'http://sourceforge.net/projects/boost/files/boost/1.61.0/boost_1_61_0.tar.bz2/download' failed
+That is a server issue having noting to do with rocFFT. Please try it later
