@@ -39,9 +39,9 @@ Read the [FFT install doc] (http://www.fftw.org/fftw3_doc/Installation-on-Unix.h
 "./configure --enable-float", since you by default it builds with double precision. You may need to build twice to get both single and double library. 
 
 If you use Cmake-gui, hit the "Add Entry" button and add a PATH named FFTW_ROOT and set the value. 
-For example, my FFTW_ROOT = /user/local/. Make sure libfftw3.a and lifftw3f.a are both in FFTW_ROOT/lib
+For example, my FFTW_ROOT = /usr/local/. Make sure libfftw3.a and lifftw3f.a are both in FFTW_ROOT/lib
 
-If you use cmake command line, make sure it build with  -DFFTW_ROOT=/user/local/
+If you use cmake command line, make sure it build with  -DFFTW_ROOT=/usr/local/
 
 
 ## Known issues:
