@@ -14,7 +14,7 @@ This section is for expert users familiar with managing dependencies.  The CMake
 ### clang-3.5
 Choose clang as your host compiler in cmake-gui or ccmake. 
 By default, clang-3.5 should be already installed on your Ubuntu.
-If not, you can install it by "sudo apt-get install clang-3.5"
+If not, you can install it by "sudo apt-get install clang-3.5". It will be installed in /usr/bin
 
 
 ### Boost setup
