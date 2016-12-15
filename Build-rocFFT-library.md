@@ -43,5 +43,3 @@ If Hawaii, as required by HIP, users need to define an environment variable
 "ROCM_TARGET=hawaii".
 
 ## Known issues:
-
-* Because ROCM has bugs, users may not be able to build shared library.
