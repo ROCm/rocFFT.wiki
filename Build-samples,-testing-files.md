@@ -49,4 +49,5 @@ If you use cmake command line, make sure it build with  -DFFTW_ROOT=/usr/local/
 ## Known issues:
 * gcc as the host compiler may not work 
 * error: downloading 'http://sourceforge.net/projects/boost/files/boost/1.61.0/boost_1_61_0.tar.bz2/download' failed
-That is a server issue. Please try it later or you manually download and install it. 
+That is a server issue. Please try it later or you manually download and install it as instructed above.
+* rocFFT can build *.so library. However, some tests fail when linking with *.so. Yet there is no failure when linking with *.a library. This issue needs further investigation. 
