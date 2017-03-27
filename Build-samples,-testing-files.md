@@ -28,7 +28,7 @@ Boost is provided in source form, and needs to be compiled by the user.  After e
 3. ./b2 -j 4  --with-program_options --with-serialization --with-filesystem --with-system --with-random --with-regex install
 
 If you use Cmake-gui, hit the "Add Entry" button and add a PATH named BOOST_ROOT and set the value. 
-If you use cmake command line, make sure it build with  -DFFTW_ROOT=/opt/boost/
+If you use cmake command line, make sure it build with  -DBOOST_ROOT=/opt/boost/
 
 ### Googletest setup
 Googletest is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the user has the option of compiling with the provided native build files (which for windows are very old), but googletest also comes with it's own set of cmakefiles.  It's recommended to use the cmakefile to generate the googletest binaries, especially for the modern visual studio versions.  These directions are the same across Windows and Linux.  When configuring gtest, it is also recommended to change `gtest_force_shared_crt` to ON, to reduce problems associated with multiple CRT's linked into a single application.  Unfortunately, the gtest cmake files do not define an 'INSTALL' target, so it is necessary to build the gtest binaries first and then copy them in a convenient format for googletest to find, such as in the picture below.  It is also convenient to go ahead and build both 64 and 32 bit libraries, with release/debug builds such that 4 flavors of gtest are available for cmake to discover.  
