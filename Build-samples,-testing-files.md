@@ -54,5 +54,6 @@ That is a server issue. Please try it later or you manually download and install
 * "./clients-build/rider-build/staging/rocfft-rider-d -h" gives 
 "rocfft error condition reported:
 character conversion failed"
-Solution: rebuild your boost with clang compiler
+Root: You may have another boost version installed (maybe system boost).
+Solution: rebuild and reinstall your boost with clang compiler
 
