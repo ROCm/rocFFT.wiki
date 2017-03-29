@@ -24,8 +24,8 @@ Boost is provided in source form, and needs to be compiled by the user.  After e
 
 
 1. cd {SOURCE_DIR}/boost_1_62_0
-2. ./bootstrap.sh --with-toolset=clang --prefix=/opt/boost (please --help to see more)
-3. ./b2 -j 4  --with-program_options --with-serialization --with-filesystem --with-system --with-random --with-regex install
+2. sudo ./bootstrap.sh --with-toolset=clang --prefix=/opt/boost (please --help to see more)
+3. sudo ./b2 -j 4  --with-program_options --with-serialization --with-filesystem --with-system --with-random --with-regex install
 
 If you use Cmake-gui, hit the "Add Entry" button and add a PATH named BOOST_ROOT and set the value. 
 If you use cmake command line, make sure it build with  -DBOOST_ROOT=/opt/boost/
@@ -51,8 +51,8 @@ If you use cmake command line, make sure it build with  -DFFTW_ROOT=/usr/local/
 * error: downloading 'http://sourceforge.net/projects/boost/files/boost/1.61.0/boost_1_61_0.tar.bz2/download' failed
 That is a server issue. Please try it later or you manually download and install it as instructed above.
 * rocFFT can build *.so library. However, some tests fail when linking with *.so. Yet there is no failure when linking with *.a library. This issue needs further investigation. 
-* ./clients-build/rider-build/staging/rocfft-rider-d -h
-rocfft error condition reported:
-character conversion failed
+* "./clients-build/rider-build/staging/rocfft-rider-d -h" gives 
+"rocfft error condition reported:
+character conversion failed"
 Solution: rebuild your boost with clang compiler
 
