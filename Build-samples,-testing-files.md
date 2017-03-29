@@ -5,16 +5,17 @@ The rocFFT library itself and rocFFT samples do NOT have external build dependen
 
 This section is for expert users familiar with managing dependencies.  The CMake can make it easy to manage dependencies by by automatically downloading and building them for you.  If you wish to use pre-compiled dependencies, you can specify to the build system where those dependencies are by defining the following cmake variables:
 
-* Recommend [clang-3.5] (http://clang.llvm.org/) as the host compiler 
+* Recommend [clang-3.5] (http://clang.llvm.org/) as the host compiler on ROCM 1.4 and earlier;
+[clang-3.8] (installed as /opt/rocm/bin/clang) on and after ROCM 1.5
 * [BOOST_ROOT](http://www.boost.org/)
 * [GTEST_ROOT](https://code.google.com/p/googletest/)
 * [FFTW_ROOT](http://www.fftw.org/download.html)
 
 
-### clang-3.5
+### clang-3.5 (on and Before ROCM1.4) or clang-3.8 (on and after ROCM1.5)
 Choose clang as your host compiler in cmake-gui or ccmake. 
-By default, clang-3.5 should be already installed on your Ubuntu.
-If not, you can install it by "sudo apt-get install clang-3.5". It will be installed in /usr/bin
+By default, clang-3.x should be already installed on your Ubuntu.
+If not, you can install it by "sudo apt-get install clang-3.x". It will be installed in /usr/bin
 
 
 ### Boost setup
