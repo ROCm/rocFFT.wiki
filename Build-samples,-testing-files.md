@@ -5,7 +5,7 @@ The rocFFT library itself and rocFFT samples do NOT have external build dependen
 
 This section is for expert users familiar with managing dependencies.  The CMake can make it easy to manage dependencies by by automatically downloading and building them for you.  If you wish to use pre-compiled dependencies, you can specify to the build system where those dependencies are by defining the following cmake variables:
 
-* Recommend [clang] (http://clang.llvm.org/) as the host compiler as ROCM HCC is a folk of clang compiler
+* Recommend [clang](http://clang.llvm.org/) as the host compiler as ROCM HCC is a folk of clang compiler
 * [BOOST_ROOT](http://www.boost.org/)
 * [GTEST_ROOT](https://code.google.com/p/googletest/)
 * [FFTW_ROOT](http://www.fftw.org/download.html)
