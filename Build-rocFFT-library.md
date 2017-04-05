@@ -47,8 +47,19 @@ make -j
 
 After a successful build, libraries `librocfft-hcc.a` and related headers will be in the directory `rocBLAS-build/library-package/lib and rocBLAS-build/library-package/include`. To call rocFFT routines you need to link to this library.
 
+### Recommended environment variables
+It is recommended that the following environment variables be set: HIP_PATH = /opt/rocm/hip, HCC_HOME = /opt/rocm/hcc, PATH = $PATH:/opt/rocm/bin, LD_LIBRARY_PATH = $LD_LIBRARY_PATH:opt/rocm/lib. 
 
-## Required GPUs: [ROCM compatible GPUs](https://radeonopencompute.github.io/install.html)
+If you are using Bash shell you can do this be adding the following to ~/.bashrc, and then running `source ~/.bashrc`.
+```
+export HIP_PATH=/opt/rocm/hip
+export HCC_HOME=/opt/rocm/hcc
+export PATH=$PATH:/opt/rocm/bin
+
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
+```
+
+### Required GPUs: [ROCM compatible GPUs](https://radeonopencompute.github.io/install.html)
 
 Initially, rocFFT optimization target is Fiji GPU, but runs on Hawaii GPUs too. 
 If users' GPU is Fiji, users do not need to do anything. 
