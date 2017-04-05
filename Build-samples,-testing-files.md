@@ -54,7 +54,7 @@ For example, my FFTW_ROOT = /usr/local/. Make sure libfftw3.a and lifftw3f.a are
 If you use cmake command line, make sure it build with  -DFFTW_ROOT=/usr/local/
 
 ## Benchmarks through rider
-rider is in the directory `~/rocBLAS-build/clients-build/rider-build/staging`. To get help information
+rider is in the directory `~/rocFFT-build/clients-build/rider-build/staging`. To get help information
 ```
 cd ~/rocBLAS-build/clients-build/rider-build/staging
 ./rocfft-rider -h
@@ -63,7 +63,11 @@ The following is an example for running a particular a FFT of length 1024 benchm
 ```
 ./rocfft-rider -x 1024 
 ```
-
+## Google Tests
+Run tests with the following:
+```
+cd ~/rocFFT-build/clients-build/tests-build/staging
+./rocfft-test-correctness
 
 ## Known issues:
 * gcc as the host compiler may not work 
