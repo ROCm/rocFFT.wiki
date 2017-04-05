@@ -7,6 +7,7 @@ rocFFT assume [AMD's ROCM] (https://radeonopencompute.github.io/)  or Nvidia's C
 ROCM only supports Ubuntu and Fedora. Users can install ROCM on Ubuntu by "sudo apt-get install rocm".
 By default ROCM will be install in /opt/rocm/. 
 
+## Dependencies
 #### CMake 2.8 or later
 
 rocFFT does not provide Microsoft Visual Studio project files, makefiles, or any other native build infrastructure for its examples. Instead, it includes a file named CMakeLists.txt in the root directory, and  uses CMake as a 'master' build system to GENERATE native build files, such as Visual Studio projects, nmake makefiles, UNIX makefiles, or Mac xcode projects.
@@ -18,7 +19,7 @@ sudo apt-get update
 sudo apt-get install cmake
 sudo apt-get install cmake-gui
 sudo apt-get install cmake-curses-gui
-
+```
 
 ## Installation
 
@@ -35,7 +36,7 @@ Configure using ccmake with the following:
 mkdir ~/rocFFT-build
 cd ~/rocFFT-build
 
-ccmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release 
+ccmake ../rocFFT -DBUILD_LIBRARY=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release 
 ```
 ## Build rocFFT library
 ```
