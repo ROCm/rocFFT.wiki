@@ -25,7 +25,7 @@ sudo ln -s clang++-3.x clang++
 ```  
 
 
-### Boost setup
+#### Boost setup
 Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the bootstrap script is run to compile the build engine, then the program_options module should be compiled.  The
  following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to
  subsequently be able to find Boost during its configure step. The {BOOST_ROOT} is the your specified installed boost directory on your machine. If you do not specify, it is /usr/local/ by default. But recommend users to install in another place since it is build with clang. Here I install in BOOST_ROOT = /opt/boost/
@@ -38,10 +38,13 @@ Boost is provided in source form, and needs to be compiled by the user.  After e
 If you use Cmake-gui, hit the "Add Entry" button and add a PATH named BOOST_ROOT and set the value. 
 If you use cmake command line, make sure it build with  -DBOOST_ROOT=/opt/boost/
 
-### Googletest setup
-Googletest is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the user has the option of compiling with the provided native build files (which for windows are very old), but googletest also comes with it's own set of cmakefiles.  It's recommended to use the cmakefile to generate the googletest binaries, especially for the modern visual studio versions.  These directions are the same across Windows and Linux.  When configuring gtest, it is also recommended to change `gtest_force_shared_crt` to ON, to reduce problems associated with multiple CRT's linked into a single application.  Unfortunately, the gtest cmake files do not define an 'INSTALL' target, so it is necessary to build the gtest binaries first and then copy them in a convenient format for googletest to find, such as in the picture below.  It is also convenient to go ahead and build both 64 and 32 bit libraries, with release/debug builds such that 4 flavors of gtest are available for cmake to discover.  
+#### Googletest 
+Tests use the [Googletest](https://code.google.com/p/googletest/) framework. If you do not specify the GTEST_ROOT configuration variable in cmake, then the cmake build system will download and build it's own copy of Googletest. If you specify GTEST_ROOT, that copy of Googletest will be linked instead.
 
-### FFTW setup
+Googletest is provided in source form. If you supply your own Googletest framework, it is recommended that
+you compile with the same clang host CPU compiler used to build tests.  
+
+#### FFTW setup
 The test binaries from rocFFT use FFTW as the gold version to compare against.  
 FFTW is an open-source project and for the Linux platform it is expected for the user to download the source from the [FFTW download site](http://www.fftw.org/download.html) and compile the source. 
 
@@ -68,6 +71,9 @@ Run tests with the following:
 ```
 cd ~/rocFFT-build/clients-build/tests-build/staging
 ./rocfft-test-correctness
+```
+## Samples
+Samples are in the directory `~/rocFFT-build/clients-build/samples-build`.
 
 ## Known issues:
 * gcc as the host compiler may not work 
