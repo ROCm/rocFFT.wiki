@@ -48,13 +48,13 @@ you compile with the same clang host CPU compiler used to build tests.
 The test binaries from rocFFT use FFTW as the gold version to compare against.  
 FFTW is an open-source project and for the Linux platform it is expected for the user to download the source from the [FFTW download site](http://www.fftw.org/download.html) and compile the source. 
 
-Read the [FFT install doc] (http://www.fftw.org/fftw3_doc/Installation-on-Unix.html#Installation-on-Unix) carefully, e.g., during configuration stage you may enable float like this
+Read the [FFT install doc](http://www.fftw.org/fftw3_doc/Installation-on-Unix.html#Installation-on-Unix) carefully, e.g., during configuration stage you may enable float like this
 "./configure --enable-float", since you by default it builds with double precision. You may need to build twice to get both single and double library. 
 
 If you use Cmake-gui, hit the "Add Entry" button and add a PATH named FFTW_ROOT and set the value. 
 For example, my FFTW_ROOT = /usr/local/. Make sure libfftw3.a and lifftw3f.a are both in FFTW_ROOT/lib
 
-If you use cmake command line, make sure it build with  -DFFTW_ROOT=/usr/local/
+If you use ccmake (command line mode of cmake-gui), make sure it build with  -DFFTW_ROOT=/usr/local/
 
 ## Benchmarks through rider
 rider is in the directory `~/rocFFT-build/clients-build/rider-build/staging`. To get help information
