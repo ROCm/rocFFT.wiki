@@ -25,18 +25,14 @@ sudo ln -s clang++-3.x clang++
 ```  
 
 
-#### Boost setup
-Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the bootstrap script is run to compile the build engine, then the program_options module should be compiled.  The
- following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to
- subsequently be able to find Boost during its configure step. The {BOOST_ROOT} is the your specified installed boost directory on your machine. If you do not specify, it is /usr/local/ by default. But recommend users to install in another place since it is build with clang. Here I install in BOOST_ROOT = /opt/boost/
-
-
-1. cd {SOURCE_DIR}/boost_1_62_0
-2. sudo ./bootstrap.sh --with-toolset=clang --prefix=/opt/boost (please --help to see more)
-3. sudo ./b2 -j 4  --with-program_options --with-serialization --with-filesystem --with-system --with-random --with-regex install
-
-If you use Cmake-gui, hit the "Add Entry" button and add a PATH named BOOST_ROOT and set the value. 
-If you use cmake command line, make sure it build with  -DBOOST_ROOT=/opt/boost/
+#### Boost
+[Boost](http://www.boost.org/) is used in the rocBLAS tests. To install Boost you need to download source code from [http://www.boost.org/users/download](http://www.boost.org/users/download). Boost  needs to be compiled by the user.  After extracting into the desired {SOURCE_DIR}, the bootstrap script is run to compile the build engine, then the program_options module should be compiled.  The following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to subsequently be able to find Boost during its configure step. The {INSTALL_DIR} is specified as /usr/local, and the number of cores is -j 2. You can use alternative values. You can also get more information by running  ./bootstrap.sh --help  and   ./b2 --help. 
+```
+cd {SOURCE_DIR}/boost_1_63_0
+./bootstrap.sh --with-toolset=clang --prefix=/usr/local
+sudo ./b2 -j 2 --with-program_options --with-serialization --with-filesystem --with-system --with-regex install
+export BOOST_ROOT=/usr/local
+```
 
 #### Googletest 
 Tests use the [Googletest](https://code.google.com/p/googletest/) framework. If you do not specify the GTEST_ROOT configuration variable in cmake, then the cmake build system will download and build it's own copy of Googletest. If you specify GTEST_ROOT, that copy of Googletest will be linked instead.
