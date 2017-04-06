@@ -40,7 +40,7 @@ cmake ../rocFFT -DBUILD_LIBRARY=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -
 ```
 ## Build rocFFT library
 ```
-cd ~/rocFFT-build/library-build
+cd ~/rocFFT-build
 make -j  
 ```
 ## Libraries and include files path
