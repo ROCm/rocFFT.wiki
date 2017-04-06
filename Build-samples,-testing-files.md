@@ -52,6 +52,12 @@ For example, my FFTW_ROOT = /usr/local/. Make sure libfftw3.a and lifftw3f.a are
 
 If you use ccmake (command line mode of cmake-gui), make sure it build with  -DFFTW_ROOT=/usr/local/
 
+## Cmake Configure examples when building samples, testing, riders beyond only building library (*.a).
+```
+cd ~/rocBLAS-build/
+cmake ../rocFFT -DBUILD_LIBRARY=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release  -DBUILD_CLIENTS_BENCHMARKS=ON -DBUILD_CLIENTS_RIDER=ON -DBUILD_CLIENTS_SAMPLES=OFF -DBUILD_CLIENTS_SELFTEST=OFF -DBUILD_CLIENTS_TESTS=OFF -DBOOST_ROOT=/usr/local
+```
+by turning each options ON/OFF, you enable/disable each feature. The feature names explains.  
 ## Benchmarks through rider
 rider is in the directory `~/rocFFT-build/clients-build/rider-build/staging`. To get help information
 ```
