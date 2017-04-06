@@ -36,7 +36,7 @@ Configure using ccmake with the following:
 mkdir ~/rocFFT-build
 cd ~/rocFFT-build
 
-ccmake ../rocFFT -DBUILD_LIBRARY=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release 
+cmake ../rocFFT -DBUILD_LIBRARY=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release 
 ```
 ## Build rocFFT library
 ```
