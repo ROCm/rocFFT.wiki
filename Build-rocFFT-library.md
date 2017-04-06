@@ -45,7 +45,7 @@ make -j
 ```
 ## Libraries and include files path
 
-After a successful build, libraries `librocfft-hcc.a` and related headers will be in the directory `rocBLAS-build/library-package/lib and rocBLAS-build/library-package/include`. To call rocFFT routines you need to link to this library.
+After a successful build, libraries `librocfft-hcc.a` and related headers will be in the directory `rocFFT-build/library-package/lib and rocFFT-build/library-package/include`. To call rocFFT routines you need to link to this library.
 
 ### Recommended environment variables
 It is recommended that the following environment variables be set: HIP_PATH = /opt/rocm/hip, HCC_HOME = /opt/rocm/hcc, PATH = $PATH:/opt/rocm/bin, LD_LIBRARY_PATH = $LD_LIBRARY_PATH:opt/rocm/lib. 
