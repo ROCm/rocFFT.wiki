@@ -10,10 +10,16 @@ By default ROCM will be install in /opt/rocm/.
 ## Dependencies
 #### CMake 2.8 or later
 
-rocFFT does not provide Microsoft Visual Studio project files, makefiles, or any other native build infrastructure for its examples. Instead, it includes a file named CMakeLists.txt in the root directory, and  uses CMake as a 'master' build system to GENERATE native build files, such as Visual Studio projects, nmake makefiles, UNIX makefiles, or Mac xcode projects.
-* **NOTE**: CMake is very similar to the autoconf tool 'configure', except it is cross-platform and it integrates many features in addition to building. With CMake the native OS build files are GENERATED, so changes made to the native build files are overwritten the next time CMake runs.
+On Ubuntu you can install [cmake](https://cmake.org/runningcmake/). There are three types of tools: 
+**cmake-gui, ccmake and cmake.**
 
-On Ubuntu you can install [cmake](https://cmake.org/runningcmake/), cmake-gui, and ccmake with the following:
+**cmake-gui** is most intuitive. 
+
+**ccmake** gives a terminal based text that is very similar to the windows GUI. 
+
+**cmake** is entirely command line mode. 
+
+In the following, we use **cmake** as the example. If you want to see a configuration window, replace cmake with **ccmake** wherever it appears.    
 ```
 sudo apt-get update
 sudo apt-get install cmake
