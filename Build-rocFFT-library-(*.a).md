@@ -66,7 +66,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
 ```
 
 ### Required GPUs: [ROCM compatible GPUs](https://radeonopencompute.github.io/install.html)
-
+Hawaii and above.
 Initially, rocFFT optimization target is Fiji GPU, but runs on Hawaii GPUs too. 
 If users' GPU is Fiji, users do not need to do anything. 
 If Hawaii, as required by HIP, users need to define an environment variable
