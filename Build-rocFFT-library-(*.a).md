@@ -2,9 +2,15 @@
 
 ## Operating Systems : Linux only
 
-rocFFT assume [AMD's ROCM] (https://radeonopencompute.github.io/)  or Nvidia's CUDA has been already installed on your machine. 
+rocFFT assume AMD's [ROCM](https://radeonopencompute.github.io/) or Nvidia's CUDA has been already installed on your machine. 
 
-ROCM only supports Ubuntu and Fedora. Users can install ROCM on Ubuntu by "sudo apt-get install rocm".
+ROCM only supports Ubuntu and Fedora. 
+ 
+If ROCM 1.5 and above, Ubuntu 16.04 and above 
+
+If ROCM 1.4 and below, Ubuntu 14.02 and above 
+
+Users can install ROCM on Ubuntu by "sudo apt-get install rocm".
 By default ROCM will be install in /opt/rocm/. 
 
 ## Dependencies
