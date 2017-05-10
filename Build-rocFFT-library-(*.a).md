@@ -6,7 +6,7 @@ rocFFT assume AMD's [ROCM](https://radeonopencompute.github.io/) or Nvidia's CUD
 
 ROCM only supports Ubuntu and Fedora. 
  
-If ROCM 1.5 and above, Ubuntu 16.04 and above 
+If ROCM 1.5 and above, Ubuntu 16.04 and above. Notice, Starting from 1.5, ROCM does NOT support Hawaii GPU. 
 
 If ROCM 1.4 and below, Ubuntu 14.02 and above 
 
