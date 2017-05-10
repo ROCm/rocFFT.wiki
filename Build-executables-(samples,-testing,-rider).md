@@ -47,8 +47,8 @@ FFTW is an open-source project and for the Linux platform it is expected for the
 Read the [FFT install doc](http://www.fftw.org/fftw3_doc/Installation-on-Unix.html#Installation-on-Unix) carefully, e.g., during configuration stage you may enable float like this
 ```
 ./configure --enable-float
-make
-make install
+sudo make
+sudo make install
 ```  
 since you by default it builds with double precision. You may need to build twice (one with and one without) to get both single and double library. 
 
