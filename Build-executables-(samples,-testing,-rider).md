@@ -30,7 +30,7 @@ sudo ln -s clang++-3.x clang++
 ```
 cd {SOURCE_DIR}/boost_1_63_0
 sudo ./bootstrap.sh --with-toolset=clang --prefix=/usr/local
-sudo ./b2 -j 2 --with-program_options --with-serialization --with-filesystem --with-system --with-regex install
+sudo ./b2 -j 2 --with-program_options --with-serialization --with-filesystem --with-system --with-regex --with-random install
 export BOOST_ROOT=/usr/local
 ```
 
