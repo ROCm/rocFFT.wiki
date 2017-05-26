@@ -1,6 +1,7 @@
 The right column "Pages" contains information about rocFFT building and design
 
 Initially, rocFFT includes the following transformation features 
+* 1D transformation
 * float and double precision 
 * power of 2 from 1 to size 2^27.
 * power of 3 < 4096
