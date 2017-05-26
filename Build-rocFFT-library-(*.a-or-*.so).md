@@ -79,8 +79,3 @@ If Hawaii, as required by HIP, users need to define an environment variable
 "ROCM_TARGET=hawaii".
 
 ## Known issues:
-* As shown similarly in rocBLAS [Issue #64](https://github.com/RadeonOpenCompute/rocBLAS/issues/64)
-The bug is introduced in ROCM 1.4. You need to change the HIP source file manually, which is  
-in  "/opt/rocm/hip/include/hip/hcc_detail/hip_vector_types.h" where
-the definition of float2 and other vector types are commented out by "#if 0" in line 35.
-Please change "0" to "`__HCC__`". Hope this bug can be fixed in ROCM 1.5
