@@ -12,7 +12,7 @@ This section is for expert users familiar with managing dependencies.  The CMake
 
 
 #### clang-3.5 (on and before ROCM 1.4) or clang-3.8 (on and after ROCM 1.5)
-[clang](http://clang.llvm.org/) is used to compile host CPU code for tests. By default, clang-3.5 is installed on Ubuntu. If not, you can install it with 
+[clang](http://clang.llvm.org/) is used to compile host CPU code for tests on AMD platform. By default, clang-3.x is already installed on Ubuntu. If not, you can install it with 
 ```
 sudo apt-get update
 sudo apt-get install clang-3.x (x is either 5 or 8)
