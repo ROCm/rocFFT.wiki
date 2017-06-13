@@ -2,3 +2,6 @@ The following rocFFT performance graphs were collected on Fiji Nano ROCM 1.5. FF
 
 ![](file:///C:/Users/tindong/Desktop/Loan/ryzen.1d.scxx.p2.png)
 
+
+
+
