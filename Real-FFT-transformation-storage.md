@@ -1,4 +1,4 @@
-A FFT transformation for a real vector of length N is a complex vector with conjugate symmetry.  We only store 1 + N/2 of the elements, where N/2 is an integer division. 
+A FFT transformation of a real vector of length N is a complex vector with conjugate symmetry.  We only store the first [1 + N/2] of the elements, where N/2 is an integer division. 
 
 If N is even, we store element i=0,1,..., N/2-1, N/2, where element i=0, i=N/2 must be real.
 If N is odd,  we store element i=0,1,..., (N-1)/2, where only element i=0 be real. 
@@ -20,7 +20,8 @@ Example 2: for a vector of length 7
 `fft(b) =  [28.0, -3.5 + 7.2678i, -3.5 + 2.7912i, -3.5 + 0.7989i,  -3.5 - 0.7989i, -3.5 - 2.7912i, -3.5 - 7.2678i]`
 where fft(b)[0] = sum(b[0]:b[6]), while fft(b)[1] and fft(a)[6] are conjugate to each other, similarly, fft(a)[2] & fft(a)[5],  fft(a)[3] & fft(a)[4].
 
-we only store 
+So here N=7, we only store i=0, 1, 2, 3. Totally 1 + N/2 = 1+ 7/2 = 4 elements. 
+
 
 
 
