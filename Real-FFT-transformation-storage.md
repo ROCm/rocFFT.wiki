@@ -1,6 +1,7 @@
-A FFT transformation of a real vector of length N is a complex vector with conjugate symmetry.  We only store the first [1 + N/2] of the elements, where N/2 is an integer division. 
+A FFT transformation of a real vector of length N is a complex vector with conjugate symmetry. Like other major FFT library, e.g. FFTW,  rocFFT only store the first [1 + N/2] elements of the output complex vector, where N/2 is an integer division. 
 
 If N is even, we store element i=0,1,..., N/2-1, N/2, where element i=0, i=N/2 must be real.
+
 If N is odd,  we store element i=0,1,..., (N-1)/2, where only element i=0 be real. 
 
 Example 1, for a vector of length 8
