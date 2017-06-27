@@ -6,9 +6,9 @@ If N is odd,  we store element i=0,1,..., (N-1)/2, where only element i=0 be rea
 
 Example 1, for a vector of length 8
 
-`a = [1, 2, 3, 4, 5, 6, 7, 8]`http://clmathlibraries.github.io/clFFT/index.html#RealFFT
+`a = [1, 2, 3, 4, 5, 6, 7, 8]`
 
-`fft(a) = [36.0, -4.0+9.6569i, -4.0+4.0000i, -4.0+1.6569i, -4.0, -4.0-1.6569i, -4.0-4.0000i, -4.0-9.6569i]`
+by matlab, we get`fft(a) = [36.0, -4.0+9.6569i, -4.0+4.0000i, -4.0+1.6569i, -4.0, -4.0-1.6569i, -4.0-4.0000i, -4.0-9.6569i]`
 
 where fft(a)[0] = sum(a[0]:a[7]) by FFT property, while fft(a)[1] and fft(a)[7] are conjugate to each other, similarly, fft(a)[2] & fft(a)[6],  fft(a)[3] & fft(a)[5]. The element 7, 6, 5 are redundant and thus not need to store.
 
