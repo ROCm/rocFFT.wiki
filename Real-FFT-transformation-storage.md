@@ -6,7 +6,7 @@ If N is odd,  we store element i=0,1,..., (N-1)/2, where only element i=0 be rea
 
 Example 1, for a vector of length 8
 
-`a = [1, 2, 3, 4, 5, 6, 7, 8]`
+`a = [1, 2, 3, 4, 5, 6, 7, 8]`http://clmathlibraries.github.io/clFFT/index.html#RealFFT
 
 `fft(a) = [36.0, -4.0+9.6569i, -4.0+4.0000i, -4.0+1.6569i, -4.0, -4.0-1.6569i, -4.0-4.0000i, -4.0-9.6569i]`
 
@@ -23,7 +23,7 @@ where fft(b)[0] = sum(b[0]:b[6]), while fft(b)[1] and fft(a)[6] are conjugate to
 
 So here N=7, we only store i=0, 1, 2, 3. Totally 1 + N/2 = 1+ 7/2 = 4 elements. 
 
-
+see [here](http://clmathlibraries.github.io/clFFT/index.html#RealFFT) for more about real FFT 
 
 
 
