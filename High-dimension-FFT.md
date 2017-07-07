@@ -32,7 +32,7 @@ So the formula becomes
 `thread_block_id * num_transforms_per_block * STRIDE[1] + thread_local_id / FOUR_THREADS * STRIDE[1]`
 
 However, how about batching. Suppose, we have three 32x16 matrices, then the number of blocks will triple to 6.
-So we need to take the batch into account by adding more offset 
+But the  offset keeps the same, since the thread_block_id can take care of it. 
 
 `thread_block_id * num_transforms_per_block * STRIDE[1] + thread_local_id / FOUR_THREADS * STRIDE[1]`
 
