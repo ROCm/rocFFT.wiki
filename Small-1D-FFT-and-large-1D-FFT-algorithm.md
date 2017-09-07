@@ -13,13 +13,13 @@ Practically, the max number of transforms allowed in one thread block is determi
 
 ### large 1D
 
-Beyond 8192, a vector cannot fit shared memory and thus must break into multiple kernels. For example, 8192 can be break into 64(row)*128(cols) 2D matrix. The large 1D vector problem is thus viewed as a 2D matrix problem. 
+Beyond 8192, a vector cannot fit shared memory and thus must break into smaller size kernels, where each small size is solved by small 1D algorithm discussed above. For example, 8192 can be break into 64*128 problems. The large 1D vector problem is thus viewed as a 2D matrix problem. 
 
 If we view this 2D matrix as row-major format. (Viewing as the column major is similar but row-major is a common practice). The first row 128 elements are consecutively stored in memory. The column elements have a stride 128. 
-The large 1D problem is algorithmically solved by, step 1) perform 128 64-point FFTs, this FFT is performed per column read and write into per column (called C-c). step 2) transpose into a 128 * 64 matrix (T); step 3), perform 64 128-point FFTs. Again, this 128-point FFT is performed per column read and write(C-c). Here for clarity, we make C (read) capital case, while c (write) for lower case.
+The large 1D problem is algorithmically solved by, step 1) perform 128 64-point FFTs, this FFT is performed per column. Data is read and write per column (called C-c). step 2) transpose into a 128 * 64 matrix (T); step 3), perform 64 128-point FFTs. Again, this 128-point FFT is performed per column read and write(C-c). Here for clarity, we make C (read) capital case, while c (write) for lower case.
 
 However, C-c is not good on GPU, as the column data is not read in a coalescing manner due to row-major. 
-A row FFT (R) is actually preferred. Because, a column FFT (C) followed and after by a Transpose (T) is a row FFT (R),
+A row FFT (R-r) is actually preferred. Because, a column FFT (C) followed and after by a Transpose (T) is a row FFT (R),
 that is, C = T-R-T or c = T-r-T. or R = T-C-T, r = T-c-T.
 
 If we use R to change C everywhere, the 3 steps C-c-_T_-C-c becomes:
@@ -27,7 +27,7 @@ T-R-T-T-r-T -_T_-  T-R-T-T-r-T = T-R-r-T -_T_- T-R-r-T = T-R-r-_T_-R-r-T, since 
 
 One observation is, T-R or (r-T) does not necessarily split into two operations on GPU. It can be only one operation, as a column major matrix can be read into row major by threads, so
 
- T-R-r-_T_-R-r-T = (T-R)-r-(T-R)-(r-T), where (x-x) is one operation.
+ T-R-r-_T_-R-r-T = (T-R)-r-(T-R)-(r-T), which means, transpose-read in row, row FFT, write in row, transpose-read in row, row FFT, and transpose-write in row, where (x-x) is one operation.
 
 
 
