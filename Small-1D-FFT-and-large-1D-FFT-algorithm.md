@@ -9,7 +9,7 @@ On GPU, a **1D 16-point FFT** is done by 4 threads (work items in OpenCL term). 
 
 If there are 3 **16-point vectors** (the batch number is 3), they can be done in one thread block. But if there is 32 **16-point vectors**, it needs 2 thread blocks.
 
-Practically, the max number of transforms allowed in one thread block is determined by shared memory size and occupancy ,and usually is obtained by tuning.  
+Practically, the number of transforms allowed in one thread block is determined by shared memory size and occupancy ,and usually is obtained by tuning.  
 
 ### large 1D
 
