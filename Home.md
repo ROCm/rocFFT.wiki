@@ -1,12 +1,9 @@
 The right column "Pages" contains information about rocFFT building and design
 
 Initially, rocFFT includes the following transformation features
-* 1D transformation
-* float and double precisions
-* power of 2 from 1 to size 2^27.
-* power of 3 < 4096
-* power of 5 < 4096
-* Complex to Complex transforms
+* 1D, with 2D & 3D having some bugs for small sizes
+* power of 2, 3, 5 and mix of them, from size 1 to 2^27.
+* Complex to Complex transforms for complex float and double
 * In-place and out-of-place transforms
 * unit (=1) and non-unit strides
 
