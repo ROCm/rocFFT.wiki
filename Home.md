@@ -7,5 +7,5 @@ That is, the input sizes that can be written in the form `2^a × 3^b × 5^c`. Th
 * Complex to Complex transforms for single and double precision
 * In-place and out-of-place transforms
 * Interleaved layout, planar layout is not supported currently
-* unit (=1) and non-unit strides
+* unit (=1) strides. Non-unit stride support to size 4096 for single, 2048 for double precision. 
 
