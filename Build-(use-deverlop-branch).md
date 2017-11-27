@@ -1,4 +1,3 @@
-# Notice: Please use develop branch 
 
 ## Dependencies For Building Library
 
