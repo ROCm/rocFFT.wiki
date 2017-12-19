@@ -80,7 +80,7 @@ sudo make install   # sudo required if installing into system directory such as 
 ```
 
 ## CUDA builds
-rocFFT is written with HiP kernels, so it can build and run on CUDA platforms.
+rocFFT is written with HIP kernels, so it can build and run on CUDA platforms.
 
 ## Common build problems
 
