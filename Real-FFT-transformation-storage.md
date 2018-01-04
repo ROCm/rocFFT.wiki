@@ -20,11 +20,10 @@ on Matlab, `fft(b) =  [28.0, -3.5 + 7.2678i, -3.5 + 2.7912i, -3.5 + 0.7989i,  -3
 
 where fft(b)[0] = sum(b[0]:b[6]), while fft(b)[1] and fft(a)[6] are complex conjugates of each other, similarly, fft(a)[2] & fft(a)[5],  fft(a)[3] & fft(a)[4]. So here N=7, we only store for i=0, 1, 2, 3. Totally, 1 + 7/2 = 4 elements. 
 
-If the input vector is 2D or 3D. Only the inner most dimension is changed to (1+N/2). The other dimensions keeps the same.  However, for 2D or 3D. Only the first vector is guarantee to own the conjugate redundancy property.   
-
+If the input vector is 2D or 3D. Only the inner most dimension is changed to (1+N/2). The other dimensions keeps the same.     
 This is because the FFT along the inner most dimension is computed first and is logically a real-to-hermitian transform. The FFTs along other dimensions are computed afterwards; they are simply 'complex-to-complex' transforms. For example, assuming Lengths[2] is used to set up a 2D real FFT, let N1 = Lengths[1], and N0 = Lengths[0]. The output FFT has N1*(1 + N0/2) complex elements. Similarly, for a 3D FFT with the output has N2*N1*(1 + N0/2) complex elements.
 
-see [here](http://clmathlibraries.github.io/clFFT/index.html#RealFFT) for more about real FFT 
+see [here](http://clmathlibraries.github.io/clFFT/index.html#RealFFT) and [here](http://www.fftw.org/fftw3_doc/Multi_002dDimensional-DFTs-of-Real-Data.html#Multi_002dDimensional-DFTs-of-Real-Data) for more about real FFT 
 
 
 
