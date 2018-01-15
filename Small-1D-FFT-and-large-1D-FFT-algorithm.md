@@ -1,8 +1,8 @@
-We divide small or large according to if a vector size is able to fit the shared memory (LDS in OpenCL term) or not (64K) on Fiji Nano. For a single complex precsion, this switch is 4096. So, here we define a vector size less equal 4096 as small, bigger than 4096 as large. 
+We group problems as small or large, based on if the input problem size can fit the shared memory (LDS in OpenCL term) (currently 64K on AMD Fiji or Vega GPU) and achieve reasonable occupancy on GPU. This switch is 4096 for single precision, 2048 for double precision. So, here we define a problem size less equal 4096 as small, bigger than 4096 as large. 
 
 ### Small 1D
 
-a small 1D problem can be solved by one HIP kernel. 
+A small 1D problem can be solved by one HIP kernel. 
 We use a 16-point FFT (vector size 16) as the example. 
 
 On GPU, a **1D 16-point FFT** is done by 4 threads (work items in OpenCL term). Usually, a thread block has 64 threads (64 threads is called a weave front), which means a thread block is able to perform up to 16 (=64 /4) **1D 16-point FFT** transforms in parallel. 
@@ -13,7 +13,7 @@ Practically, the number of transforms allowed in one thread block is determined 
 
 ### large 1D
 
-Beyond 8192, a vector cannot fit shared memory and thus must break into smaller size kernels, where each small size is solved by small 1D algorithm discussed above. For example, 8192 can be break into 64*128 problems. The large 1D vector problem is thus viewed as a 2D matrix problem. 
+For size of and beyond 8192, a problem can break into smaller size kernels, where each sub-problem size is solved by a small 1D algorithm. For example, 8192 can be break into 64*128 problems. The large 1D vector problem is thus viewed as a 2D matrix problem. 
 
 If we view this 2D matrix as row-major format. (Viewing as the column major is similar but row-major is a common practice). The first row 128 elements are consecutively stored in memory. The column elements have a stride 128. 
 The large 1D problem is algorithmically solved by, step 1) perform 128 64-point FFTs, this FFT is performed per column. Data is read and write per column (called C-c). step 2) transpose into a 128 * 64 matrix (T); step 3), perform 64 128-point FFTs. Again, this 128-point FFT is performed per column read and write(C-c). Here for clarity, we make C (read) capital case, while c (write) for lower case.
