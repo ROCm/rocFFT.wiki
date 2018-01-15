@@ -9,5 +9,5 @@ That is, the input sizes that can be written in the form `2^a × 3^b × 5^c`. Th
 * Real transforms (internally uses complex)
 * In-place and out-of-place transforms
 * Interleaved layout, planar layout is not supported currently
-* unit (=1) strides; packed data only
+* Unit (=1) stride (packed) for 2D and/or 3D. Unit and Non-unit stride (non-packed data) for 1D
 
