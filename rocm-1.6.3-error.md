@@ -1,4 +1,4 @@
-The message below appears on ROCM 1.6.3 and before, but is fixed in ROCM 1.6.4. See these instructions on upgrading your ROCM stack: https://github.com/RadeonOpenCompute/ROCm
+The message below appears on ROCM 1.6.3 and before, but is fixed in ROCM 1.6.4 and ROCM 1.7. See these instructions on upgrading your ROCM stack: https://github.com/RadeonOpenCompute/ROCm
 
 When linking *.so or executable, you observe:
 
