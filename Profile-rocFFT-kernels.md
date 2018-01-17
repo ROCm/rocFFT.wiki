@@ -1,4 +1,5 @@
 ## On AMD GPU
+### By environment variable
 
 in bash: "export HIP_TRACE_API=1" (reset by =0)
 
