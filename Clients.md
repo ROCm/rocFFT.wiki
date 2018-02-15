@@ -1,5 +1,5 @@
 ## Benchmarking through rider client
-To get help information for running rider
+rocFFT's benchmarking client is called rider. To get help information for running rider
 ```bash
 cd ~/build/release/clients/staging
 ./rocfft-rider -h
