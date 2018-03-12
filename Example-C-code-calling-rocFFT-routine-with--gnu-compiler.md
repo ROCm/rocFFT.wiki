@@ -1,3 +1,4 @@
+```c
 #include <vector>
 #include <iostream>
 #include <math.h>
@@ -31,7 +32,7 @@ int main()
     hipMalloc(&x, Nbytes);
 
     //  Copy data to device
-    hipMemcpy(x, &cx[0], Nbytes, hipMemcpyHostToDevice);
+    hipMemcpy(x, &cx[0], Nbytes, hipMemchipcc and or pyHostToDevice);
 
     // Create plan
     rocfft_plan plan = NULL;
@@ -54,3 +55,15 @@ int main()
 
     return 0;
 }
+
+```c
+
+=================================
+## Use standard g++ Compiler:
+
+Add  "-D__HIP_PLATFORM_HCC__ -I/opt/rocm/include" into your compiler flag.
+Tell g++  your libfft.so (mine in /opt/rocm/lib64 ) and hip_hcc path (By default in /opt/rocm/lib)
+
+The whole command is 
+
+"g++ -std=c++11 rocfft_example.cpp -o rocfft_example -D__HIP_PLATFORM_HCC__ -L/opt/rocm/lib -lhip_hcc -L/opt/rocm/lib64 -lrocfft -lrocfft-device -I/opt/rocm/include"
