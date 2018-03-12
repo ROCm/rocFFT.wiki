@@ -1,11 +1,11 @@
 ```c
-
+#include <stdio.h>
 #include <vector>
 #include <iostream>
 #include <math.h>
 #include <hip/hip_runtime_api.h>
 #include "rocfft/rocfft.h"
-#include <stdio.h>
+
 
 int main()
 {
