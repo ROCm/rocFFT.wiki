@@ -62,8 +62,9 @@ int main()
 ## Use standard g++ Compiler:
 
 Add  "-D__HIP_PLATFORM_HCC__ -I/opt/rocm/include" into your compiler flag.
-Tell g++  your libfft.so (mine in /opt/rocm/lib64 ) and hip_hcc path (By default in /opt/rocm/lib)
+Tell g++  your librocfft.so (mine in /opt/rocm/lib64 ) and hip_hcc path (By default in /opt/rocm/lib)
+Tell your rocfft.h header (mine in /opt/rocm/include)
 
-The whole command is 
+The whole command is Add -D__HIP_PLATFORM_HCC__ -I/opt/rocm/include into your compiler flag. Tell g++ your librocblas.so PATH (Here, mine is in /opt/rocm/lib64) and hip_hcc path (By default in /opt/rocm/lib)
 
 "g++ -std=c++11 rocfft_example.cpp -o rocfft_example -D__HIP_PLATFORM_HCC__ -L/opt/rocm/lib -lhip_hcc -L/opt/rocm/lib64 -lrocfft -lrocfft-device -I/opt/rocm/include"
