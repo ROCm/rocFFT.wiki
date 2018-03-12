@@ -1,3 +1,4 @@
+```c
 
 #include <vector>
 #include <iostream>
@@ -16,7 +17,7 @@ int main()
 
     for (size_t i = 0; i < N; i++)
     {
-        cx[i].x = i + (i%3) - (i%7);
+        cx[i].x = ```ci + (i%3) - (i%7);
         cx[i].y = 0;
     }
 
