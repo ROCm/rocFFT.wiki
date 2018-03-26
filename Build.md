@@ -97,3 +97,13 @@ rocFFT is written with HIP kernels, so it can build and run on CUDA platforms.
 * **Issue:** For MI25 (Vega10 Server) - HCC RUNTIME ERROR: Fail to find compatible kernel
 
   **Solution:** export HCC_AMDGPU_TARGET=gfx900
+
+
+* **Issue:** CMake Error at CMakeLists.txt:36 (find_package):
+  Could not find a package configuration file provided by "rocfft" with any
+  of the following names:
+
+    rocfftConfig.cmake
+    rocfft-config.cmake
+
+ **Solution:**: you used "./install.sh -dc", use "./install -d first to build *.so" first to see the earlier error
