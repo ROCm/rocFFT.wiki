@@ -99,6 +99,16 @@ rocFFT is written with HIP kernels, so it can build and run on CUDA platforms.
   **Solution:** export HCC_AMDGPU_TARGET=gfx900
 
 
+* **Issue:**
+  Could not find a package configuration file provided by "ROCM" with any of
+  the following names:
+
+    ROCMConfig.cmake
+
+    rocm-config.cmake
+
+  **Solution:** Install [ROCm cmake modules](https://github.com/RadeonOpenCompute/rocm-cmake)
+
 * **Issue:** CMake Error at CMakeLists.txt:36 (find_package):
   Could not find a package configuration file provided by "rocfft" with any
   of the following names:
