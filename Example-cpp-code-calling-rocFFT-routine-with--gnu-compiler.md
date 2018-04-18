@@ -32,7 +32,7 @@ int main()
     hipMalloc(&x, Nbytes);
 
     //  Copy data to device
-    hipMemcpy(x, &cx[0], Nbytes, hipMemchipcc and or pyHostToDevice);
+    hipMemcpy(x, &cx[0], Nbytes, hipMemcpyHostToDevice);
 
     // Create plan
     rocfft_plan plan = NULL;
