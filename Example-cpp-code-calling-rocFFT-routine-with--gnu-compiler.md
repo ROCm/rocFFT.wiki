@@ -16,7 +16,7 @@ int main()
 
     for (size_t i = 0; i < N; i++)
     {
-        cx[i].x = ```ci + (i%3) - (i%7);
+        cx[i].x = (i%3) - (i%7);
         cx[i].y = 0;
     }
 
