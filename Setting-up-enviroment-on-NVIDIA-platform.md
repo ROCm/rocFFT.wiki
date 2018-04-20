@@ -32,11 +32,17 @@ It will shows
 add nvcc and `/opt/rocm/hip/bin` in your environment variable
 
 
-### Configure rocFFT
-
-* nvcc use gcc/g++ as the host compiler instead of clang. On ccmake or cmake-gui (do not use cmake), choose Nvidia as the Platform, choose gcc as the HOST_TOOLCHAIN_NAME. When building boost, use gcc as the compiler instead of clang.
-
-
+#### Configure and build steps
+Unfortunately, the install.sh has bug and cannot run on NVIDIA platform. You need to manually build rocFFT.
+```bash
+mkdir -p [ROCFFT_BUILD_DIR]/release
+cd [ROCFFT_BUILD_DIR]/release
+# Default install location is in /opt/rocm, define -DCMAKE_INSTALL_PREFIX=<path> to specify other
+# Default build config is 'Release', define -DCMAKE_BUILD_TYPE=<config> to specify other
+CXX=/opt/rocm/bin/hipcc ccmake [ROCFFT_SOURCE]
+make -j$(nproc)
+sudo make install # sudo required if installing into system directory such as /opt/rocm
+```
 
 
 
