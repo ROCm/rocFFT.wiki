@@ -1,6 +1,6 @@
 ### Install [CUDA](https://developer.nvidia.com/cuda-downloads) 
 
-### Update and install 
+### Update and install hip nvcc environment
 
 Debian repository - apt
 Add the ROCm apt repository
