@@ -1,6 +1,6 @@
 # **1. Accuracy Tests**
 
-rocfft-test is the functional coverage tests for rocFFT. As default, it go through all enabled tests.
+rocfft-test is the functional coverage test of rocFFT. As default, it goes through all enabled tests.
 One also could run rocfft-test manually with the options similar to rocfft-rider to verify specific case. 
 
 **Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/tree/develop/clients/tests
