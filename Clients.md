@@ -1,18 +1,19 @@
 # **1. Accuracy Tests**
 
+rocfft-test is the functional coverage tests for rocFFT. As default, it go through all enabled tests.
+One also could run rocfft-test manually with the options similar to rocfft-rider to verify specific case. 
+
 **Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/tree/develop/clients/tests
 
 **CMake build option:**  BUILD_CLIENTS_TESTS
 
 **Check running options:** ./rocfft-test -h
 
-rocfft-test is the functional coverage tests for rocFFT. As default, it go through all enabled tests.
-One also could run rocfft-test manually with the options similar to rocfft-rider to verify specific case. 
-
-
 # **2. Performance Tests**
 
 ## **2.1 rocfft-rider**
+
+rofft-rider benchmarks on a single FFT problem with various configurations. 
 
 
 **Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/blob/develop/clients/rider/rider.cpp
@@ -21,10 +22,12 @@ One also could run rocfft-test manually with the options similar to rocfft-rider
 
 **Check running options:** ./rocfft-rider -h
 
-
-rofft-rider benchmarks on a single FFT problem with various configurations. 
-
 ## **2.2 dyna-rocfft-rider**
+
+
+dyna-rocfft-rider benchmarks on a single FFT problem as well. It provides advanced option to test one problem within single test binary but dynamic loading rocFFT libraries from different builds. And the execution of runs are randomized.
+
+The rocFFT library to be tested with dyna-rocfft-rider need to be built with CMake option "-DSINGLELIB=ON".  
 
 **Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/blob/develop/clients/rider/dyna-rider.cpp
 
@@ -33,19 +36,14 @@ rofft-rider benchmarks on a single FFT problem with various configurations.
 **Check running options:** ./dyna-rocfft-rider -h
 
 
-dyna-rocfft-rider benchmarks on a single FFT problem as well. It provides advanced option to test one problem within single test binary but dynamic loading rocFFT libraries from different builds.
-The rocFFT library to be tested with dyna-rocfft-rider need to be built with CMake option "-DSINGLELIB=ON".  
-
-
 ## **2.3 perf test script**
+
+alltime.py is the tool to benchmark, plot, and generate performance report of rocFFT with a group of test suites. For each suite, It outputs median(time, gflops, roofline) and its detailed scatter(time) diagram.
+It is based on rocfft-rider or dyna-rocfft-rider. The interactive mode allows user doing EXECUTE/PLOT/DOCUMENT separately.
 
 **Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/tree/develop/scripts/perf
 
 **Check running options:** ./alltime.py -h
-
-
-alltime.py is the tool to benchmark, plot, and generate performance report of rocFFT with a group of test suites. For each suite, It outputs median(time, gflops, roofline) and its detailed scatter(time) diagram.
-It is based on rocfft-rider or dyna-rocfft-rider. The interactive mode allows user doing EXECUTE/PLOT/DOCUMENT separately.
 
 **Dependency:** It requires python3, numpy, tex, asymptote. The setup could be:
 * numpy:
@@ -53,6 +51,7 @@ It is based on rocfft-rider or dyna-rocfft-rider. The interactive mode allows us
     sudo apt-get install python3-numpy
 
 * tex:
+
     wget http://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz 
 
     tar -xvf install-tl-unx.tar.gz
@@ -64,6 +63,7 @@ It is based on rocfft-rider or dyna-rocfft-rider. The interactive mode allows us
     export PATH=${HOME}/tex/bin/x86_64-linux:${PATH}
 
 * asymptote
+
     wget https://cfhcable.dl.sourceforge.net/project/asymptote/2.61/asymptote-2.61.src.tgz
 
     tar -xvf asymptote-2.61.src.tgz cd asymptote-2.61 
@@ -71,6 +71,14 @@ It is based on rocfft-rider or dyna-rocfft-rider. The interactive mode allows us
     ./configure --prefix=${HOME}/asy && make && make install
 
     export PATH=${HOME}/asy/bin:${PATH}
+
+* other plot/doc tools might be required
+
+    pip install matplotlib
+
+    pip install PyLaTeX 
+
+    pip install python-docx --user
  
 **Examples:**
 * Test 2 builds of rocFFT with rocfft-rider:
