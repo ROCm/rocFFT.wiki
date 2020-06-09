@@ -66,7 +66,9 @@ It is based on rocfft-rider or dyna-rocfft-rider. The interactive mode allows us
 
     wget https://cfhcable.dl.sourceforge.net/project/asymptote/2.61/asymptote-2.61.src.tgz
 
-    tar -xvf asymptote-2.61.src.tgz cd asymptote-2.61 
+    tar -xvf asymptote-2.61.src.tgz
+
+    cd asymptote-2.61 
 
     ./configure --prefix=${HOME}/asy && make && make install
 
