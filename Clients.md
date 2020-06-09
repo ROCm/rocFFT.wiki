@@ -64,6 +64,8 @@ It is based on rocfft-rider or dyna-rocfft-rider. The interactive mode allows us
 
 * asymptote
 
+    sudo apt-get install texinfo
+
     wget https://cfhcable.dl.sourceforge.net/project/asymptote/2.61/asymptote-2.61.src.tgz
 
     tar -xvf asymptote-2.61.src.tgz
