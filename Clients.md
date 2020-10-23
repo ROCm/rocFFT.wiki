@@ -39,7 +39,7 @@ The rocFFT library to be tested with dyna-rocfft-rider need to be built with CMa
 ## **2.3 perf test script**
 
 alltime.py is the tool to benchmark, plot, and generate performance report of rocFFT with a group of test suites. For each suite, It outputs median(time, gflops, roofline) and its detailed scatter(time) diagram.
-It is based on rocfft-rider or dyna-rocfft-rider. The interactive mode allows user doing EXECUTE/PLOT/DOCUMENT separately.
+It is based on rocfft-rider or dyna-rocfft-rider.
 
 **Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/tree/develop/scripts/perf
 
