@@ -38,7 +38,7 @@ The rocFFT library to be tested with dyna-rocfft-rider need to be built with CMa
 
 ## **2.3 perf test script**
 
-alltime.py is the tool to benchmark, plot, and generate performance report of rocFFT with a group of test suites. For each suite, It outputs median(time, gflops, roofline) and its detailed scatter(time) diagram.
+alltime.py is the tool to benchmark, plot, and generate performance report of rocFFT with a group of test suites. For each suite, It outputs median value of(time, gflops, roofline).
 It is based on rocfft-rider or dyna-rocfft-rider.
 
 **Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/tree/develop/scripts/perf
@@ -86,9 +86,9 @@ It is based on rocfft-rider or dyna-rocfft-rider.
  
 **Examples:**
 * Test 2 builds of rocFFT with rocfft-rider:
-    ./alltime.py  -i ../build0/clients/staging/ -i ../build1/clients/staging/ -o ../working_dir/old -o ../working_dir/new/  -l old -l new -w ../working_dir/report -d 1 
+    ./alltime.py  -i ../build0/clients/staging/rocfft-rider  -i ../build1/clients/staging/rocfft-rider  -o ../working_dir/old -o ../working_dir/new/  -l old -l new -w ../working_dir/report -d 1 
 * Test 2 builds of rocFFT with dyna-rocfft-rider:
-    ./alltime.py -b  ../rocFFT/build/clients/staging/ -i ../build0/library/src/ -i ../build1/library/src/ -o ../working_dir/old -o ../working_dir/new/ -l old  -l new -w ../working_dir/report -d 1
+    ./alltime.py -b  ../rocFFT/build/clients/staging/dyna-rocfft-rider -i ../build0/library/src/librocfft.so -i ../build1/library/src/librocfft.so -o ../working_dir/old -o ../working_dir/new/ -l old  -l new -w ../working_dir/report -d 1
 
 
 # **3. Self Tests**
