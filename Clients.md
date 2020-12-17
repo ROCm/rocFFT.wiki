@@ -83,6 +83,8 @@ It is based on rocfft-rider or dyna-rocfft-rider.
     pip install PyLaTeX 
 
     pip install python-docx --user
+
+    sudo apt install python3-plotly
  
 **Examples:**
 * Test 2 builds of rocFFT with rocfft-rider:
