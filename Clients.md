@@ -84,6 +84,8 @@ It is based on rocfft-rider or dyna-rocfft-rider.
 
     pip install python-docx --user
 
+    pip install pandas
+
     sudo apt install python3-plotly
  
 **Examples:**
