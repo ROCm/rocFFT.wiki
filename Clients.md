@@ -87,7 +87,10 @@ It is based on rocfft-rider or dyna-rocfft-rider.
     pip install pandas
 
     sudo apt install python3-plotly
- 
+
+* to generate html report with existing data: 
+  html_report.py first_dir second_dir output_dir
+
 **Examples:**
 * Test 2 builds of rocFFT with rocfft-rider:
     ./alltime.py  -i ../build0/clients/staging/rocfft-rider  -i ../build1/clients/staging/rocfft-rider  -o ../working_dir/old -o ../working_dir/new/  -l old -l new -w ../working_dir/report -d 1 
