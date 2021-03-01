@@ -88,7 +88,8 @@ It is based on rocfft-rider or dyna-rocfft-rider.
 
     sudo apt install python3-plotly
 
-* to generate html report with existing data: 
+* to generate html report with existing data:
+
   html_report.py first_dir second_dir output_dir
 
 **Examples:**
