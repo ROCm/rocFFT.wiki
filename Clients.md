@@ -86,6 +86,8 @@ It is based on rocfft-rider or dyna-rocfft-rider.
 
     pip3 install pandas
 
+    pip3 install dataclasses
+
     sudo apt install python3-plotly
 
 * to generate html report with existing data:
