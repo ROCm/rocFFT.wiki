@@ -27,8 +27,6 @@ rofft-rider benchmarks on a single FFT problem with various configurations.
 
 dyna-rocfft-rider benchmarks on a single FFT problem as well. It provides advanced option to test one problem within single test binary but dynamic loading rocFFT libraries from different builds. And the execution of runs are randomized.
 
-The rocFFT library to be tested with dyna-rocfft-rider need to be built with CMake option "-DSINGLELIB=ON".  
-
 **Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/blob/develop/clients/rider/dyna-rider.cpp
 
 **CMake build option:**  BUILD_CLIENTS_RIDER
