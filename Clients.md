@@ -91,7 +91,8 @@ It is based on rocfft-rider or dyna-rocfft-rider.
     python3 -m pip install dataclasses
 
     python3 -m pip install plotly==5.1.0
-    # 5.1.0 is the minimal required version
+
+    (plotly 5.1.0 is the minimal required version)
 
 * to generate html report with existing data:
 
