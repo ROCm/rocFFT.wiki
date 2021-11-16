@@ -40,7 +40,7 @@ It is based on rocfft-rider or dyna-rocfft-rider.
 
 **Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/tree/develop/scripts/perf
 
-**Check running options:** ./rocfft-perf --overview
+**Check running options:** ./rocfft-perf overview
 
 **Dependency:** It requires python3, numpy, scipy, pandas, plotly, tex, asymptote. The setup could be:
 
