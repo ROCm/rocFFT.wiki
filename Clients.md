@@ -1,4 +1,4 @@
-# **1. Accuracy Tests**
+# Accuracy Tests
 
 rocfft-test is the functional coverage test of rocFFT. As default, it goes through all enabled tests.
 One also could run rocfft-test manually with the options similar to rocfft-rider to verify specific case. 
@@ -9,9 +9,9 @@ One also could run rocfft-test manually with the options similar to rocfft-rider
 
 **Check running options:** ./rocfft-test -h
 
-# **2. Performance Tests**
+# Performance Tests
 
-## **2.1 rocfft-rider**
+## rocfft-rider
 
 rofft-rider benchmarks on a single FFT problem with various configurations. 
 
@@ -22,8 +22,7 @@ rofft-rider benchmarks on a single FFT problem with various configurations.
 
 **Check running options:** ./rocfft-rider -h
 
-## **2.2 dyna-rocfft-rider**
-
+## dyna-rocfft-rider
 
 dyna-rocfft-rider benchmarks on a single FFT problem as well. It provides advanced option to test one problem within single test binary but dynamic loading rocFFT libraries from different builds. And the execution of runs are randomized.
 
@@ -34,9 +33,9 @@ dyna-rocfft-rider benchmarks on a single FFT problem as well. It provides advanc
 **Check running options:** ./dyna-rocfft-rider -h
 
 
-## **2.3 perf test script**
+## perf test script
 
-alltime.py is the tool to benchmark, plot, and generate performance report of rocFFT with a group of test suites. For each suite, It outputs median value of(time, gflops, roofline).
+rocfft-perf is the tool to benchmark, plot, and generate performance report of rocFFT with a group of test suites. For each suite, It outputs median value of(time, gflops, roofline).
 It is based on rocfft-rider or dyna-rocfft-rider.
 
 **Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/tree/develop/scripts/perf
@@ -85,16 +84,21 @@ It is based on rocfft-rider or dyna-rocfft-rider.
 
     (plotly 5.1.0 is the minimal required version)
 
-**Examples:**
+### Examples
+
 * Test 2 builds of rocFFT with rocfft-rider:
+```
     ./rocfft-perf run --rider ../build0/clients/staging/rocfft-rider --out ../working_dir/old
     ./rocfft-perf run --rider ../build1/clients/staging/rocfft-rider --out ../working_dir/new
     ./rocfft-perf post ../working_dir/doc ../working_dir/old ../working_dir/new
     ./rocfft-perf html ../working_dir/doc ../working_dir/old ../working_dir/new
+```
+
 * Test 2 builds of rocFFT with dyna-rocfft-rider:
+```
     ./rocfft-perf run --rider ../rocFFT/build/clients/staging/dyna-rocfft-rider --lib ../build0/library/src/librocfft.so --lib ../build1/library/src/librocfft.so --out ../working_dir/old --out ../working_dir/new/
     ./rocfft-perf post ../working_dir/doc ../working_dir/old ../working_dir/new
     ./rocfft-perf html ../working_dir/doc ../working_dir/old ../working_dir/new
+```
 
-
-# **3. Self Tests**
+# Self Tests
