@@ -41,12 +41,13 @@ It is based on rocfft-rider or dyna-rocfft-rider.
 
 **Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/tree/develop/scripts/perf
 
-**Check running options:** ./alltime.py -h
+**Check running options:** ./rocfft-perf --overview
 
-**Dependency:** It requires python3, numpy, tex, asymptote. The setup could be:
-* numpy:
+**Dependency:** It requires python3, numpy, scipy, pandas, plotly, tex, asymptote. The setup could be:
 
-    sudo apt-get install python3-numpy
+* python3 and packages:
+
+    sudo apt-get install python3-numpy python3-scipy python3-pandas
 
 * tex:
 
@@ -78,31 +79,22 @@ It is based on rocfft-rider or dyna-rocfft-rider.
 
     pip install python-docx --user
 
-    python3 -m pip install matplotlib
-
-    python3 -m pip install PyLaTeX 
-
-    python3 -m pip install scipy
-
-    python3 -m pip install sympy
-
-    python3 -m pip install pandas
-
     python3 -m pip install dataclasses
 
     python3 -m pip install plotly==5.1.0
 
     (plotly 5.1.0 is the minimal required version)
 
-* to generate html report with existing data:
-
-  html_report.py first_dir second_dir output_dir
-
 **Examples:**
 * Test 2 builds of rocFFT with rocfft-rider:
-    ./alltime.py  -i ../build0/clients/staging/rocfft-rider  -i ../build1/clients/staging/rocfft-rider  -o ../working_dir/old -o ../working_dir/new/  -l old -l new -w ../working_dir/report -d 1 
+    ./rocfft-perf run --rider ../build0/clients/staging/rocfft-rider --out ../working_dir/old
+    ./rocfft-perf run --rider ../build1/clients/staging/rocfft-rider --out ../working_dir/new
+    ./rocfft-perf post ../working_dir/doc ../working_dir/old ../working_dir/new
+    ./rocfft-perf html ../working_dir/doc ../working_dir/old ../working_dir/new
 * Test 2 builds of rocFFT with dyna-rocfft-rider:
-    ./alltime.py -b  ../rocFFT/build/clients/staging/dyna-rocfft-rider -i ../build0/library/src/librocfft.so -i ../build1/library/src/librocfft.so -o ../working_dir/old -o ../working_dir/new/ -l old  -l new -w ../working_dir/report -d 1
+    ./rocfft-perf run --rider ../rocFFT/build/clients/staging/dyna-rocfft-rider --lib ../build0/library/src/librocfft.so --lib ../build1/library/src/librocfft.so --out ../working_dir/old --out ../working_dir/new/
+    ./rocfft-perf post ../working_dir/doc ../working_dir/old ../working_dir/new
+    ./rocfft-perf html ../working_dir/doc ../working_dir/old ../working_dir/new
 
 
 # **3. Self Tests**
