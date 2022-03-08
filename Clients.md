@@ -5,7 +5,7 @@ One also could run rocfft-test manually with the options similar to rocfft-rider
 
 **Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/tree/develop/clients/tests
 
-**CMake build option:**  BUILD_CLIENTS_TESTS
+**CMake build option:**  BUILD_CLIENTS_TESTS from within the top-level source directory, or build it directly from within the tests directory by specifying an already installed rocFFT library with CMAKE_PREFIX_PATH.
 
 **Check running options:** ./rocfft-test -h
 
@@ -18,7 +18,7 @@ rofft-rider benchmarks on a single FFT problem with various configurations.
 
 **Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/blob/develop/clients/rider/rider.cpp
 
-**CMake build option:**  BUILD_CLIENTS_RIDER
+**CMake build option:**  BUILD_CLIENTS_RIDER from within the top-level source directory, or build it directly from within the rider directory by specifying an already installed rocFFT library with CMAKE_PREFIX_PATH.
 
 **Check running options:** ./rocfft-rider -h
 
@@ -28,7 +28,7 @@ dyna-rocfft-rider benchmarks on a single FFT problem as well. It provides advanc
 
 **Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/blob/develop/clients/rider/dyna-rider.cpp
 
-**CMake build option:**  BUILD_CLIENTS_RIDER
+**CMake build option:**  BUILD_CLIENTS_RIDER from within the top-level source directory, or build it directly from within the rider directory by specifying an already installed rocFFT library with CMAKE_PREFIX_PATH.
 
 **Check running options:** ./dyna-rocfft-rider -h
 
