@@ -1,7 +1,7 @@
 # Accuracy Tests
 
 rocfft-test is the functional coverage test of rocFFT. As default, it goes through all enabled tests.
-One also could run rocfft-test manually with the options similar to rocfft-rider to verify specific case. 
+One also could run rocfft-test manually with the options similar to rocfft-bench to verify specific case. 
 
 **Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/tree/develop/clients/tests
 
@@ -11,32 +11,32 @@ One also could run rocfft-test manually with the options similar to rocfft-rider
 
 # Performance Tests
 
-## rocfft-rider
+## rocfft-bench
 
-rofft-rider benchmarks on a single FFT problem with various configurations. 
+rofft-bench benchmarks on a single FFT problem with various configurations. 
 
 
-**Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/blob/develop/clients/rider/rider.cpp
+**Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/blob/develop/clients/bench/bench.cpp
 
-**CMake build option:**  BUILD_CLIENTS_RIDER from within the top-level source directory, or build it directly from within the rider directory by specifying an already installed rocFFT library with CMAKE_PREFIX_PATH.
+**CMake build option:**  BUILD_CLIENTS_BENCH from within the top-level source directory, or build it directly from within the bench directory by specifying an already installed rocFFT library with CMAKE_PREFIX_PATH.
 
-**Check running options:** ./rocfft-rider -h
+**Check running options:** ./rocfft-bench -h
 
-## dyna-rocfft-rider
+## dyna-rocfft-bench
 
-dyna-rocfft-rider benchmarks on a single FFT problem as well. It provides advanced option to test one problem within single test binary but dynamic loading rocFFT libraries from different builds. And the execution of runs are randomized.
+dyna-rocfft-bench benchmarks on a single FFT problem as well. It provides advanced option to test one problem within single test binary but dynamic loading rocFFT libraries from different builds. And the execution of runs are randomized.
 
-**Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/blob/develop/clients/rider/dyna-rider.cpp
+**Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/blob/develop/clients/bench/dyna-bench.cpp
 
-**CMake build option:**  BUILD_CLIENTS_RIDER from within the top-level source directory, or build it directly from within the rider directory by specifying an already installed rocFFT library with CMAKE_PREFIX_PATH.
+**CMake build option:**  BUILD_CLIENTS_BENCH from within the top-level source directory, or build it directly from within the bench directory by specifying an already installed rocFFT library with CMAKE_PREFIX_PATH.
 
-**Check running options:** ./dyna-rocfft-rider -h
+**Check running options:** ./dyna-rocfft-bench -h
 
 
 ## perf test script
 
 rocfft-perf is the tool to benchmark, plot, and generate performance report of rocFFT with a group of test suites. For each suite, It outputs median value of(time, gflops, roofline).
-It is based on rocfft-rider or dyna-rocfft-rider.
+It is based on rocfft-bench or dyna-rocfft-bench.
 
 **Source:** https://github.com/ROCmSoftwarePlatform/rocFFT/tree/develop/scripts/perf
 
@@ -86,17 +86,17 @@ It is based on rocfft-rider or dyna-rocfft-rider.
 
 ### Examples
 
-* Test 2 builds of rocFFT with rocfft-rider:
+* Test 2 builds of rocFFT with rocfft-bench:
 ```
-    ./rocfft-perf run --rider ../build0/clients/staging/rocfft-rider --out ../working_dir/old
-    ./rocfft-perf run --rider ../build1/clients/staging/rocfft-rider --out ../working_dir/new
+    ./rocfft-perf run --bench ../build0/clients/staging/rocfft-bench --out ../working_dir/old
+    ./rocfft-perf run --bench ../build1/clients/staging/rocfft-bench --out ../working_dir/new
     ./rocfft-perf post ../working_dir/doc ../working_dir/old ../working_dir/new
     ./rocfft-perf html ../working_dir/doc ../working_dir/old ../working_dir/new
 ```
 
-* Test 2 builds of rocFFT with dyna-rocfft-rider:
+* Test 2 builds of rocFFT with dyna-rocfft-bench:
 ```
-    ./rocfft-perf run --rider ../rocFFT/build/clients/staging/dyna-rocfft-rider --lib ../build0/library/src/librocfft.so --lib ../build1/library/src/librocfft.so --out ../working_dir/old --out ../working_dir/new/
+    ./rocfft-perf run --bench ../rocFFT/build/clients/staging/dyna-rocfft-bench --lib ../build0/library/src/librocfft.so --lib ../build1/library/src/librocfft.so --out ../working_dir/old --out ../working_dir/new/
     ./rocfft-perf post ../working_dir/doc ../working_dir/old ../working_dir/new
     ./rocfft-perf html ../working_dir/doc ../working_dir/old ../working_dir/new
 ```
